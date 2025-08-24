@@ -1,0 +1,27 @@
+/* Monitoring configuration */
+
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: prometheus
+spec:
+  serviceMonitorSelector:
+    matchLabels:
+      team: frontend
+  resources:
+    requests:
+      memory: 400Mi
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: enterprise-app-monitor
+  labels:
+    team: frontend
+spec:
+  selector:
+    matchLabels:
+      app: enterprise-app
+  endpoints:
+  - port: web
+    interval: 30s

@@ -1,0 +1,237 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  version: 1.0.0
+  description: API documentation for the Enterprise Application
+paths:
+  /api/projects:
+    get:
+      summary: Retrieve all projects
+      responses:
+        '200':
+          description: A list of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+    post:
+      summary: Create a new project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewProject'
+      responses:
+        '201':
+          description: Project created successfully
+  /api/projects/{id}:
+    get:
+      summary: Retrieve a specific project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Details of a specific project
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+    put:
+      summary: Update a specific project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProject'
+      responses:
+        '200':
+          description: Project updated successfully
+    delete:
+      summary: Delete a specific project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Project deleted successfully
+  /api/auth/login:
+    post:
+      summary: User login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /api/auth/register:
+    post:
+      summary: User registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Registration successful
+  /api/components:
+    get:
+      summary: Retrieve components for a project
+      responses:
+        '200':
+          description: A list of components
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Component'
+    post:
+      summary: Add a new component to a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewComponent'
+      responses:
+        '201':
+          description: Component added successfully
+  /api/integrations:
+    get:
+      summary: Retrieve integrations for a project
+      responses:
+        '200':
+          description: A list of integrations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Integration'
+    post:
+      summary: Add a new integration to a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewIntegration'
+      responses:
+        '201':
+          description: Integration added successfully
+components:
+  schemas:
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        owner_id:
+          type: integer
+    NewProject:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        owner_id:
+          type: integer
+    UpdateProject:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    RegisterRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+    Component:
+      type: object
+      properties:
+        id:
+          type: integer
+        project_id:
+          type: integer
+        type:
+          type: string
+        properties:
+          type: object
+    NewComponent:
+      type: object
+      properties:
+        project_id:
+          type: integer
+        type:
+          type: string
+        properties:
+          type: object
+    Integration:
+      type: object
+      properties:
+        id:
+          type: integer
+        project_id:
+          type: integer
+        type:
+          type: string
+        configuration:
+          type: object
+    NewIntegration:
+      type: object
+      properties:
+        project_id:
+          type: integer
+        type:
+          type: string
+        configuration:
+          type: object

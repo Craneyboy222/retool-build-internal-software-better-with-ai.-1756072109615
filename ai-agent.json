@@ -1,0 +1,7 @@
+{
+  "aiFeatures": {
+    "uiDesignAssistance": true,
+    "analyticsInsights": true
+  },
+  "openAIApiKey": "your_openai_api_key"
+}

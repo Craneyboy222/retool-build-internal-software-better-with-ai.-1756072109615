@@ -1,0 +1,24 @@
+/* Logging configuration */
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logstash-config
+  namespace: logging
+  labels:
+    app: logstash
+  data:
+    logstash.conf: |
+      input {
+        beats {
+          port => 5044
+        }
+      }
+      output {
+        elasticsearch {
+          hosts => ["elasticsearch.logging:9200"]
+          manage_template => false
+          index => "%{[@metadata][beat]}-%{+YYYY.MM.dd}"
+          document_type => "%{[@metadata][type]}"
+        }
+      }

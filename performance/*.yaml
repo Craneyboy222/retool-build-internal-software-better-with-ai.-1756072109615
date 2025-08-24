@@ -1,0 +1,32 @@
+load_balancer:
+  type: 'application'
+  routing_policy: 'round_robin'
+  health_checks:
+    interval: 30s
+    path: '/health'
+
+cdn:
+  provider: 'AWS CloudFront'
+  caching:
+    default_ttl: 86400
+    max_ttl: 31536000
+
+auto_scaling:
+  min_instances: 2
+  max_instances: 10
+  cpu_utilization_threshold: 70
+
+monitoring:
+  provider: 'AWS CloudWatch'
+  metrics:
+    - 'CPUUtilization'
+    - 'NetworkIn'
+    - 'NetworkOut'
+
+performance_testing:
+  tool: 'k6'
+  scenarios:
+    - name: 'load_test'
+      executor: 'constant-vus'
+      vus: 50
+      duration: '1m'

@@ -1,0 +1,24 @@
+/* Theme styles */
+.dark-theme {
+  --bg-color: #1a202c;
+  --text-color: #cbd5e0;
+  --link-color: #63b3ed;
+}
+
+.light-theme {
+  --bg-color: #ffffff;
+  --text-color: #2d3748;
+  --link-color: #4299e1;
+}
+
+.theme-dark {
+  @apply bg-gray-900 text-white;
+}
+
+.theme-light {
+  @apply bg-white text-gray-900;
+}
+
+.theme-toggle {
+  @apply cursor-pointer;
+}

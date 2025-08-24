@@ -1,0 +1,51 @@
+/* Component styles */
+.header {
+  @apply bg-white shadow-md py-4 px-6 flex justify-between items-center;
+}
+
+.navbar {
+  @apply flex space-x-4;
+}
+
+.nav-item {
+  @apply text-gray-700 hover:text-gray-900;
+  transition: color 0.2s ease-in-out;
+}
+
+.sidebar {
+  @apply bg-gray-800 text-white h-full w-64 p-4 fixed;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-item {
+  @apply py-2 px-3 hover:bg-gray-700;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.card {
+  @apply bg-white shadow-lg rounded-lg overflow-hidden;
+}
+
+.card-header {
+  @apply bg-gray-200 px-4 py-2 font-semibold;
+}
+
+.card-body {
+  @apply p-4;
+}
+
+.button {
+  @apply inline-block px-4 py-2 rounded-md;
+}
+
+.button-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+
+.modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg shadow-lg max-w-lg w-full p-6;
+}

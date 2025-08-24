@@ -1,0 +1,12 @@
+{
+  "security": {
+    "cors": {
+      "allowedOrigins": ["https://yourdomain.com"]
+    }
+  },
+  "performance": {
+    "caching": {
+      "strategy": "stale-while-revalidate"
+    }
+  }
+}

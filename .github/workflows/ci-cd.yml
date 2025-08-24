@@ -1,0 +1,44 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker images
+      run: |
+        docker build -t myrepo/frontend ./frontend
+        docker build -t myrepo/backend ./backend
+        docker build -t myrepo/ai-service ./ai-service
+    - name: Push Docker images
+      run: |
+        echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
+        docker push myrepo/frontend
+        docker push myrepo/backend
+        docker push myrepo/ai-service
+    - name: Deploy to Kubernetes
+      run: kubectl apply -f k8s
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+    - name: Run security scan
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: myrepo/frontend
